@@ -90,6 +90,36 @@ The skill outputs a structured report:
 
 Optionally saves the tailored prompt to a file (`{filename}_tailored.{ext}`).
 
+## Examples
+
+The `example/` directory contains a complete before/after demonstration. The same input prompt (an EC quarterly report analysis task) is tailored for each supported model, showing how structure and content differ:
+
+| Model | Key structural difference |
+|-------|--------------------------|
+| **Claude** | XML tags (`<document>`, `<instructions>`, `<constraints>`, `<self_check>`) for section isolation |
+| **GPT** | System/User message split, Markdown structure, `<output_spec>` + `<quality_rubric>`, step-by-step workflow |
+| **Gemini** | PTCF structure (`<role>`, `<task>`, `<context>`, `<format>`) with strong typing |
+| **Llama** | Explicit chain-of-thought analysis steps, multiple few-shot examples, sampling parameter recommendations |
+| **General** | Pure Markdown with `# Role`, `# Task`, `# Data`, `# Constraints` — no model-specific features |
+
+```
+example/
+├── ja/                                # Japanese input + outputs
+│   ├── input_ja.md                    # Original prompt (Japanese)
+│   ├── prompt_tailored_claude.md
+│   ├── prompt_tailored_gemini.md
+│   ├── prompt_tailored_general.md
+│   ├── prompt_tailored_gpt.md
+│   └── prompt_tailored_llama.md
+└── en/                                # English input + outputs
+    ├── input_en.md                    # Original prompt (English)
+    ├── prompt_tailored_claude_en.md
+    ├── prompt_tailored_gemini_en.md
+    ├── prompt_tailored_general_en.md
+    ├── prompt_tailored_gpt_en.md
+    └── prompt_tailored_llama_en.md
+```
+
 ## How it works
 
 ```
@@ -127,6 +157,9 @@ prompt-tailor/
 ├── SKILL.md                        # Skill definition
 ├── references/
 │   └── best_practices.md           # Baseline best practices per model
+├── example/
+│   ├── ja/                         # Japanese examples (input + 5 model outputs)
+│   └── en/                         # English examples (input + 5 model outputs)
 ├── LICENSE                         # MIT License
 └── README.md                       # This file
 ```
