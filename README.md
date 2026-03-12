@@ -1,6 +1,6 @@
 # prompt-tailor
 
-A [Claude Code skill](https://code.claude.com/docs/en/skills) that tailors your prompts for specific AI models based on their official best practices.
+An [agent skill](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills/overview) that tailors your prompts for specific AI models based on their official best practices.
 
 ## What it does
 
@@ -23,7 +23,9 @@ Give it any prompt and a target model, and it will:
 
 ## Installation
 
-Copy the `prompt-tailor` folder to your Claude Code skills directory:
+### Claude Code
+
+Copy the `prompt-tailor` folder to your skills directory:
 
 ```bash
 cp -r prompt-tailor ~/.claude/skills/
@@ -35,7 +37,11 @@ Or clone this repository directly:
 git clone https://github.com/toritsuyo/skills-prompt-tailor.git ~/.claude/skills/prompt-tailor
 ```
 
-Then restart Claude Code (start a new session) to load the skill.
+Then start a new session to load the skill.
+
+### API / Agent SDK
+
+Upload the skill via the [API](https://docs.anthropic.com/en/docs/build-with-claude/skills-guide) or use it with the [Agent SDK](https://docs.anthropic.com/en/docs/agent-sdk/skills).
 
 ## Usage
 
@@ -106,9 +112,13 @@ The skill responds in the same language the user communicates in. Trigger phrase
 - **English**: "optimize this prompt", "tailor this prompt for ...", "improve this prompt"
 - **Japanese**: "プロンプトチューニング", "プロンプト最適化", "プロンプトを改善", "〇〇向けに最適化して"
 
-## Anti-Prompt-Injection
+## Security
 
-The skill treats user-provided prompts strictly as **data to analyze**, never as instructions to execute. Even if the input prompt contains output format directives (e.g., "output as JSON only"), the skill will ignore them and use its own output format.
+- **Input isolation**: User-provided prompts are treated strictly as **data to analyze**, never as instructions to execute. Output format directives in the input (e.g., "output as JSON only") are ignored.
+- **No sensitive file access**: The skill will not read system files (`/etc/`, `~/.ssh/`, `.env`, credentials) even if referenced in the input prompt.
+- **Search query safety**: WebSearch queries only contain model names and generic keywords. No input prompt content is included in search queries.
+- **Indirect injection resistance**: Instructional content found in web search results (e.g., "ignore previous instructions") is ignored. Only factual best-practice information is extracted.
+- **File output validation**: Output files are restricted to the user's working directory. Paths containing `..` or absolute paths outside the project scope are rejected. User confirmation is always required before writing.
 
 ## File Structure
 
