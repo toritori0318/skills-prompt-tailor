@@ -30,7 +30,7 @@ This file provides baseline knowledge for prompt tuning. Always supplement with 
 
 ## GPT / ChatGPT (OpenAI)
 
-**Official Source**: https://platform.openai.com/docs/guides/prompt-engineering
+**Official Source**: https://developers.openai.com/api/docs/guides/prompt-engineering/
 
 ### Structure
 - Use **Markdown** formatting (headers, bullet points, numbered lists) for structure

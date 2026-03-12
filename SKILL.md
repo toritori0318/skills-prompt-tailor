@@ -68,7 +68,7 @@ Tailoring Progress:
 | Target Model | URL to fetch |
 |--------------|-------------|
 | Claude | https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview |
-| GPT | https://platform.openai.com/docs/guides/prompt-engineering |
+| GPT | https://developers.openai.com/api/docs/guides/prompt-engineering/ |
 | Gemini | https://ai.google.dev/gemini-api/docs/prompting-strategies |
 | Llama | https://llama.meta.com/docs/how-to-guides/prompting |
 | General | https://www.promptingguide.ai/ |
