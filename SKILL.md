@@ -63,9 +63,19 @@ Tailoring Progress:
 ### Phase 1: Best Practices Research
 
 1. Read `references/best_practices.md` for baseline knowledge
-2. WebSearch for latest best practices: `"{model_name} prompt engineering best practices {current_year}"`
-   - Prioritize official documentation
-3. Finalize the list of applicable best practices
+2. If WebSearch is available, fetch the official documentation URL for the target model directly (do not perform a generic Google search):
+
+| Target Model | URL to fetch |
+|--------------|-------------|
+| Claude | https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview |
+| GPT | https://platform.openai.com/docs/guides/prompt-engineering |
+| Gemini | https://ai.google.dev/gemini-api/docs/prompting-strategies |
+| Llama | https://llama.meta.com/docs/how-to-guides/prompting |
+| General | https://www.promptingguide.ai/ |
+
+3. If WebSearch is NOT available (e.g., Claude Desktop), skip step 2 and rely solely on `references/best_practices.md`
+4. Do not open a browser or use computer use tools. If neither WebSearch nor WebFetch is available, proceed with baseline knowledge only
+5. Finalize the list of applicable best practices
 
 ### Phase 2: Prompt Analysis
 
