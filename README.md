@@ -102,23 +102,15 @@ The `example/` directory contains a complete before/after demonstration. The sam
 | **Llama** | Explicit chain-of-thought analysis steps, multiple few-shot examples, sampling parameter recommendations |
 | **General** | Pure Markdown with `# Role`, `# Task`, `# Data`, `# Constraints` — no model-specific features |
 
-```
-example/
-├── ja/                                # Japanese input + outputs
-│   ├── input_ja.md                    # Original prompt (Japanese)
-│   ├── prompt_tailored_claude.md
-│   ├── prompt_tailored_gemini.md
-│   ├── prompt_tailored_general.md
-│   ├── prompt_tailored_gpt.md
-│   └── prompt_tailored_llama.md
-└── en/                                # English input + outputs
-    ├── input_en.md                    # Original prompt (English)
-    ├── prompt_tailored_claude_en.md
-    ├── prompt_tailored_gemini_en.md
-    ├── prompt_tailored_general_en.md
-    ├── prompt_tailored_gpt_en.md
-    └── prompt_tailored_llama_en.md
-```
+### Japanese
+
+- [Input prompt](example/ja/input_ja.md)
+- [Claude](example/ja/prompt_tailored_claude.md) / [GPT](example/ja/prompt_tailored_gpt.md) / [Gemini](example/ja/prompt_tailored_gemini.md) / [Llama](example/ja/prompt_tailored_llama.md) / [General](example/ja/prompt_tailored_general.md)
+
+### English
+
+- [Input prompt](example/en/input_en.md)
+- [Claude](example/en/prompt_tailored_claude_en.md) / [GPT](example/en/prompt_tailored_gpt_en.md) / [Gemini](example/en/prompt_tailored_gemini_en.md) / [Llama](example/en/prompt_tailored_llama_en.md) / [General](example/en/prompt_tailored_general_en.md)
 
 ## How it works
 
